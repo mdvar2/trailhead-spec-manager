@@ -1,7 +1,7 @@
 # Trailhead Spec Manager
 
 An app inside the Shopify admin where Trailhead Gear's owner sets each product's weight, waterproof rating and
-materials. It writes the same `custom` metafields that the
+materials, and a discount, the Kit Deal. It writes the same `custom` metafields that the
 [trailhead-gear-theme](https://github.com/mdvar2/trailhead-gear-theme) reads.
 
 ## Run it
@@ -24,7 +24,7 @@ shopify app config link                        # not the author? choose "create 
 shopify app dev --store your-store.myshopify.com
 ```
 
-After `config link`, check that `shopify.app.toml` still says `scopes = "write_products"`; don't commit your own link.
+After `config link`, check that `shopify.app.toml` still says `scopes = "write_discounts,write_products"`; don't commit your own link.
 `app dev` prints a preview link. Open it, approve the install, and the app's home page opens in your admin. The CLI
 signs you in through the browser and passes the keys to the app itself, so there is no `.env` to fill in. The session
 database is created on the first run and stays out of git.
@@ -39,6 +39,39 @@ npm run typecheck
 npm run lint
 npm test
 ```
+
+### The Kit Deal
+
+The function was generated, and the template committed unchanged, with:
+
+```shell
+shopify app generate extension --template discount --flavor vanilla-js --name kit-deal
+```
+
+You don't need to run that again. After the steps above:
+
+```shell
+cd extensions/kit-deal
+npm test                           # every cart and bad configuration, then the compiled function
+cd ../..
+shopify app deploy                 # before creating the discount: see below
+shopify app dev --store your-store.myshopify.com
+```
+
+Then press `g` in `app dev` for GraphiQL, and create the discount: paste
+[graphql/kit-deal-create.graphql](graphql/kit-deal-create.graphql) and, under Variables,
+[kit-deal-create.variables.json](graphql/kit-deal-create.variables.json). Keep the `discountId` it answers. The GraphiQL
+is already signed in as the app, so there is no token to copy.
+
+To change the numbers, run [kit-deal-change.graphql](graphql/kit-deal-change.graphql) there with
+[its variables](graphql/kit-deal-change.variables.json), putting your id in place of `<discount-id>`. No deploy.
+
+- **Deploy first.** A discount made from a function that only exists in `app dev`'s preview was deleted when the
+  preview was cleaned up.
+- **Checking out on a dev store** needs a test payment method, and a shipping rate that isn't already free: with the
+  store's own "free from $70" on, there was no shipping left to discount.
+- **Logs** of each run are in `.shopify/logs` while `app dev` runs. `shopify app function replay`, in
+  `extensions/kit-deal`, runs one again.
 
 ## App decisions
 
@@ -60,7 +93,7 @@ Shopify's install link on to `/app` and shows nothing.
 
 ### 2. The scopes
 
-One: `write_products`. It includes reading.
+Two: `write_products`, which includes reading, and from 14.1 `write_discounts`.
 
 | Query or mutation | Needs |
 | --- | --- |
@@ -68,6 +101,7 @@ One: `write_products`. It includes reading.
 | `metafieldDefinitions(ownerType: PRODUCT)` | The same |
 | `metafieldsSet`, `metafieldsDelete` on a product | `write_products` |
 | `metafieldDefinitionCreate` for products | `write_products`: a definition needs the scope of the thing it's on |
+| `discountAutomaticAppCreate`, `metafieldsSet` on a discount (14.1) | `write_discounts` |
 
 Left out: the template's `write_metaobjects` and `write_metaobject_definitions`, which only its demo used. The app
 doesn't touch size charts. The resource picker runs as the merchant in the admin and needs nothing more.
@@ -304,8 +338,9 @@ function returns an empty list, which is a successful run. It never throws, and 
   charged again later.
 - **All of it, not the good half.** If the percentage is 150, the rest was probably typed in the same hurry.
 - **No defaults.** A default is a second copy of the numbers. The shop would be running a deal that nobody can see.
-- **Why not throw?** The customer would see much the same, but every checkout would be logged as a failed run, and the
-  one that matters would be lost among them.
+- **Why not throw?** The customer sees the same either way: full price, and no error (tried, in
+  [docs/checks/14.1](docs/checks/14.1/4-throws.txt)). But one checkout logged ten failed runs, and a real crash would be
+  lost among them.
 
 | Wrong | |
 | --- | --- |

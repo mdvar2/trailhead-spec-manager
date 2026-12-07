@@ -1,0 +1,182 @@
+
+ RUN  v3.2.7 C:/Users/gwiny/trailhead-spec-manager/extensions/kit-deal
+
+ ✓ tests/log.test.js > the log says whether the deal is on, with the configuration 4ms
+ ✓ tests/log.test.js > a huge configuration still fits in a run's 1 kB of logs 1ms
+ ✓ tests/config.test.js > a good configuration > is read 5ms
+ ✓ tests/config.test.js > a good configuration > can have its tiers in any order 1ms
+ ✓ tests/config.test.js > a good configuration > can have a field the function doesn't know, which is ignored 1ms
+ ✓ tests/config.test.js > a good configuration > can have 50%, the most allowed 1ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > missing 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > null 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > not JSON 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a JSON object inside a string 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a number 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a list 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > empty 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a percentage of 150 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a percentage of 51 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a percentage of 0 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a negative percentage 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a percentage as text 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a percentage that isn't a number 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > no percentage 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > one bad tier of two 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > no tiers 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > tiers that aren't a list 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a tier that is null 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a tier of one kind 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a tier of two and a half kinds 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > the same kinds twice 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > more kinds for less 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a minimum of 0 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a negative minimum 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a minimum as text 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > an endless minimum 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a negative weight 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a weight of 0 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a weight of "ten" 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a weight in grams 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > no free shipping 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > free shipping that's just true 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > an empty type list 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a blank type 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a type that isn't text 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > types as one text 0ms
+ ✓ tests/config.test.js > a bad configuration is nothing, and never throws > a misspelt field 0ms
+ ✓ tests/kit-discount.test.js > the kit discount > 1. empty 6ms
+ ✓ tests/kit-discount.test.js > the kit discount > 2. 1 jacket (L) 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 3. 3 of the same jacket 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 4. 2 different jackets 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 5. 4 accessories 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 6. jacket, accessory 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 7. jacket, tent 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 8. 2 jackets, 5 tents (K) 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 9. jacket, tent, boots 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 10. jacket, tent, boots, pack 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 11. jacket, tent, accessory, boots 1ms
+ ✓ tests/kit-discount.test.js > the kit discount > 12. "jacket ", "TENT" (J) 0ms
+ ✓ tests/kit-discount.test.js > the kit discount > 13. a line that isn't a product, and one with no type (N) 0ms
+ ✓ tests/kit-discount.test.js > the kit discount > 14. a discount without the product class 0ms
+ ✓ tests/kit-discount.test.js > the kit discount's numbers are the configuration's > 15% for three kinds 1ms
+ ✓ tests/kit-discount.test.js > the kit discount's numbers are the configuration's > a fourth tier 1ms
+ ✓ tests/kit-discount.test.js > the kit discount's numbers are the configuration's > another type 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, missing > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, null > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, not JSON > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a JSON object inside a string > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a number > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a list > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, empty > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a percentage of 150 > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a percentage of 51 > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a percentage of 0 > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a negative percentage > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a percentage as text > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a percentage that isn't a number > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, no percentage > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, one bad tier of two > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, no tiers > every cart gets nothing 6ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, tiers that aren't a list > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a tier that is null > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a tier of one kind > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a tier of two and a half kinds > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, the same kinds twice > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, more kinds for less > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a minimum of 0 > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a negative minimum > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a minimum as text > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, an endless minimum > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a negative weight > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a weight of 0 > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a weight of "ten" > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a weight in grams > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, no free shipping > every cart gets nothing 2ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, free shipping that's just true > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, an empty type list > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a blank type > every cart gets nothing 3ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a type that isn't text > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, types as one text > every cart gets nothing 1ms
+ ✓ tests/kit-discount.test.js > with a bad configuration, a misspelt field > every cart gets nothing 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 15. empty 7ms
+ ✓ tests/free-shipping.test.js > free shipping > 16. R2 499.99 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 17. R2 500 exactly (B) 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 18. R300 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 19. R10 000 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 20. R2 500 over two lines 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 21. R2 600, R2 470 after the kit discount (A) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 22. 10 kg exactly (C) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 22. 10 kg exactly, added up (C) 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 23. 10.001 kg 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 24. Family Cabin Tent and boots 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 25. 11 of 1 kg 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 26. 9 500 g and 1.3 kg 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 27. 23 lb 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 27. 360 oz 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 27. 22 lb, 9.98 kg 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 28. 11 g 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 29. a 50 kg gift card that isn't sent (D) 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 30. R3 000 of gift card and a spork (E) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 30. a gift card alone, with nothing to ship (E) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 31. no weight (F) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 32. an unknown unit (G) 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 33. two parcels, 6 kg each (H) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 34. two parcels, 4 kg each (H) 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 35. pick-up and local delivery only (I) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 36. shipping beside pick-up (I) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 40. standard and express (O) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > a line that isn't a product (N) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 37. $140, at $0.055 to the rand (M) 1ms
+ ✓ tests/free-shipping.test.js > free shipping > 38. $130, at $0.055 to the rand (M) 0ms
+ ✓ tests/free-shipping.test.js > free shipping > a rate that can't be read 0ms
+ ✓ tests/free-shipping.test.js > free shipping > 39. a discount without the shipping class 0ms
+ ✓ tests/free-shipping.test.js > free shipping's numbers are the configuration's > a 12 kg limit 1ms
+ ✓ tests/free-shipping.test.js > free shipping's numbers are the configuration's > a R5 000 minimum 0ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, missing > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, null > every cart gets nothing 2ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, not JSON > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a JSON object inside a string > every cart gets nothing 4ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a number > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a list > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, empty > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a percentage of 150 > every cart gets nothing 8ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a percentage of 51 > every cart gets nothing 4ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a percentage of 0 > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a negative percentage > every cart gets nothing 4ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a percentage as text > every cart gets nothing 5ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a percentage that isn't a number > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, no percentage > every cart gets nothing 5ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, one bad tier of two > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, no tiers > every cart gets nothing 4ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, tiers that aren't a list > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a tier that is null > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a tier of one kind > every cart gets nothing 2ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a tier of two and a half kinds > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, the same kinds twice > every cart gets nothing 5ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, more kinds for less > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a minimum of 0 > every cart gets nothing 4ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a negative minimum > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a minimum as text > every cart gets nothing 4ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, an endless minimum > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a negative weight > every cart gets nothing 2ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a weight of 0 > every cart gets nothing 2ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a weight of "ten" > every cart gets nothing 2ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a weight in grams > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, no free shipping > every cart gets nothing 4ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, free shipping that's just true > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, an empty type list > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a blank type > every cart gets nothing 2ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a type that isn't text > every cart gets nothing 3ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, types as one text > every cart gets nothing 2ms
+ ✓ tests/free-shipping.test.js > with a bad configuration, a misspelt field > every cart gets nothing 4ms
+ ✓ tests/wasm.test.js > the compiled function > runs kit-150-percent.json 85ms
+ ✓ tests/wasm.test.js > the compiled function > runs kit-no-configuration.json 65ms
+ ✓ tests/wasm.test.js > the compiled function > runs kit-three-kinds-and-an-accessory.json 60ms
+ ✓ tests/wasm.test.js > the compiled function > runs shipping-boots-and-fleece.json 88ms
+ ✓ tests/wasm.test.js > the compiled function > runs shipping-cabin-tent-and-boots.json 67ms
+
+ Test Files  5 passed (5)
+      Tests  173 passed (173)
+   Start at  00:41:19
+   Duration  20.77s (transform 342ms, setup 0ms, collect 1.55s, tests 19.11s, environment 3ms, prepare 1.76s)
+

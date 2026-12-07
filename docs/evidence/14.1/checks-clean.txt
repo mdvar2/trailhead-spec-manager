@@ -1,0 +1,30 @@
+$ cd extensions/kit-deal && npm test
+
+
+ RUN  v3.2.7 C:/Users/gwiny/trailhead-spec-manager/extensions/kit-deal
+
+ ✓ tests/log.test.js (2 tests) 8ms
+ ✓ tests/config.test.js (41 tests) 18ms
+ ✓ tests/kit-discount.test.js (54 tests) 83ms
+ ✓ tests/free-shipping.test.js (71 tests) 144ms
+ ✓ tests/wasm.test.js (5 tests) 18459ms
+
+ Test Files  5 passed (5)
+      Tests  173 passed (173)
+   Start at  00:40:38
+   Duration  20.46s (transform 254ms, setup 0ms, collect 1.55s, tests 18.71s, environment 3ms, prepare 2.19s)
+
+
+$ npm run typecheck
+
+> typecheck
+> react-router typegen && tsc --noEmit
+
+exit 0
+
+$ npm run lint
+
+> lint
+> eslint --ignore-path .gitignore --cache --cache-location ./node_modules/.cache/eslint .
+
+exit 0

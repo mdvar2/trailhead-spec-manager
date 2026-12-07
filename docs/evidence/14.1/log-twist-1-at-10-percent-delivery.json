@@ -1,0 +1,156 @@
+{
+  "shopId": "(removed)",
+  "apiClientId": "(removed)",
+  "payload": {
+    "export": "cart-delivery-options-discounts-generate-run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "quantity": 1,
+            "cost": {
+              "subtotalAmount": {
+                "amount": "249.0"
+              }
+            },
+            "merchandise": {
+              "requiresShipping": true,
+              "weight": 60,
+              "weightUnit": "GRAMS"
+            }
+          },
+          {
+            "quantity": 1,
+            "cost": {
+              "subtotalAmount": {
+                "amount": "1499.0"
+              }
+            },
+            "merchandise": {
+              "requiresShipping": true,
+              "weight": 640,
+              "weightUnit": "GRAMS"
+            }
+          },
+          {
+            "quantity": 1,
+            "cost": {
+              "subtotalAmount": {
+                "amount": "899.0"
+              }
+            },
+            "merchandise": {
+              "requiresShipping": true,
+              "weight": 700,
+              "weightUnit": "GRAMS"
+            }
+          },
+          {
+            "quantity": 1,
+            "cost": {
+              "subtotalAmount": {
+                "amount": "1899.0"
+              }
+            },
+            "merchandise": {
+              "requiresShipping": true,
+              "weight": 420,
+              "weightUnit": "GRAMS"
+            }
+          }
+        ],
+        "deliveryGroups": [
+          {
+            "deliveryOptions": [
+              {
+                "handle": "93a628ae4a139071af9bfcd4174f91cb-ad639295b40ac466883f52292edbb40a",
+                "deliveryMethodType": "SHIPPING"
+              },
+              {
+                "handle": "93a628ae4a139071af9bfcd4174f91cb-38f356e60603c7c9085d1bdf4d6a56ad",
+                "deliveryMethodType": "SHIPPING"
+              }
+            ]
+          }
+        ]
+      },
+      "presentmentCurrencyRate": "1.0",
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "metafield": {
+          "jsonValue": {
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "kitTiers": [
+              {
+                "kinds": 2,
+                "percentage": 5
+              },
+              {
+                "kinds": 3,
+                "percentage": 10
+              }
+            ],
+            "freeShipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10
+            }
+          }
+        }
+      }
+    },
+    "inputBytes": 928,
+    "output": {
+      "operations": [
+        {
+          "deliveryDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Free shipping",
+                "targets": [
+                  {
+                    "deliveryOption": {
+                      "handle": "93a628ae4a139071af9bfcd4174f91cb-ad639295b40ac466883f52292edbb40a"
+                    }
+                  },
+                  {
+                    "deliveryOption": {
+                      "handle": "93a628ae4a139071af9bfcd4174f91cb-38f356e60603c7c9085d1bdf4d6a56ad"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 100
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "ALL"
+          }
+        }
+      ]
+    },
+    "outputBytes": 310,
+    "logs": [
+      "Deal on: {\"mainGearTypes\":[\"Jacket\",\"Tent\",\"Boots\",\"Pack\"],\"kitTiers\":[{\"kinds\":2,\"percentage\":5},{\"kinds\":3,\"percentage\":10}],\"freeShipping\":{\"minimumSubtotal\":2500,\"maximumWeightKg\":10}}"
+    ],
+    "functionId": "(removed)",
+    "fuelConsumed": 934505,
+    "target": "cart.delivery-options.discounts.generate.run"
+  },
+  "logType": "function_run",
+  "status": "success",
+  "source": "kit-deal",
+  "sourceNamespace": "extensions",
+  "logTimestamp": "2026-12-07T22:26:10.307841Z",
+  "localTime": "2026-12-08 00:26:10",
+  "storeName": "(removed)"
+}
