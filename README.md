@@ -149,3 +149,183 @@ App-owned metafields (`$app`): none. Those are for data only the app understands
 | Tests: whether the definition set-up works on an empty store | Install on a new dev store |
 | Any: whether the theme shows what was saved | Open the product page, the card and the stat block |
 | Any: the picker, toast and save bar, which only exist in the admin | Open, cancel, save and discard there |
+
+## Discount decisions
+
+Assignment 14.1, the Kit Deal. Written before any function code. The function is in
+[extensions/kit-deal](extensions/kit-deal).
+
+### 1. Classes and targets
+
+| Rule | Class | Target | Why |
+| --- | --- | --- | --- |
+| Kit discount | `PRODUCT` | `cart.lines.discounts.generate.run` | It takes a percentage off some lines and leaves the accessories alone. An `ORDER` discount would come off the whole order |
+| Free shipping | `SHIPPING` | `cart.delivery-options.discounts.generate.run` | Only this target may discount delivery, and it's the one that knows the delivery options |
+
+They live in **one discount** because a discount can have more than one class, and one function extension can have both
+targets. Shopify runs each target at its own stage of checkout. The owner sees one deal, with one configuration and one
+switch to turn it off.
+
+### 2. The input queries
+
+**Cart lines** ([the query](extensions/kit-deal/src/cart_lines_discounts_generate_run.graphql))
+
+| Field | Why |
+| --- | --- |
+| `cart.lines.id` | The target: which line gets the percentage |
+| `cart.lines.merchandise ... on ProductVariant` | `merchandise` is a union. A line that isn't a variant has no product type, so it's never main gear |
+| `product.productType` | Its kind |
+| `discount.discountClasses` | Returning a discount of a class this one wasn't created with is an error |
+| `discount.metafield.jsonValue` | The numbers |
+
+**Delivery options** ([the query](extensions/kit-deal/src/cart_delivery_options_discounts_generate_run.graphql))
+
+| Field | Why |
+| --- | --- |
+| `cart.lines.quantity` | Weight is per item |
+| `cart.lines.cost.subtotalAmount.amount` | The line's price before discounts. Added up, it's the order's value |
+| `requiresShipping` | Things that aren't sent don't weigh anything |
+| `weight`, `weightUnit` | The weight. One without the other means nothing |
+| `deliveryGroups.deliveryOptions.handle` | The target: which option becomes free |
+| `deliveryGroups.deliveryOptions.deliveryMethodType` | Shipping, or pick-up |
+| `presentmentCurrencyRate` | R2 500 is in rand. A customer paying in dollars isn't (question 3) |
+| `discount.discountClasses`, `discount.metafield.jsonValue` | As above |
+
+**"Everything about the product"** would add the title, handle, vendor, tags, collections, every metafield and the
+selling plans. The function reads none of it. It would be fetched again for every line of every cart on every change to
+it, and the function would have to parse it inside its 11 million instructions. Tags, collections and metafields also
+count more towards the query's cost limit than ordinary fields, and each must be named one by one inside 3 000 bytes.
+
+### 3. The gaps
+
+Each has a test with the same letter.
+
+| | The owner didn't say | Decided | Why |
+| --- | --- | --- | --- |
+| A | Is R2 500 before or after the kit discount? | **Before** | Otherwise the kit discount could take away a customer's free shipping, so adding a tent would cost them money. It's also the number on the price tags |
+| B | Does exactly R2 500 ship free? | **Yes** | "R2 500 or more" |
+| C | Is exactly 10 kg too heavy? | **No** | "More than 10 kg". Weights are rounded to the milligram first, so 0.1 + 0.2 kg doesn't come out heavier than 0.3 |
+| D | Do a gift card or a digital map weigh anything? | **No** | Nothing is sent. A line counts only if it requires shipping, whatever weight was typed on it |
+| E | Does a gift card count towards R2 500? | **Yes** | It's part of the order, and the customer paid for it |
+| F | A variant with no weight? | **0 g** | The shop hasn't said otherwise. The customer shouldn't pay for a blank field |
+| G | A weight in a unit the function doesn't know? | **No free shipping** | It could be anything, and a guess would cost the shop |
+| H | Which weight, when an order ships in two parcels? | **The whole order's** | "Unless *it* weighs more", and the order is it |
+| I | Is free pick-up or local delivery part of this? | **No, left alone** | "Shipping". Only options of the shipping method become free |
+| J | "jacket" or "Jacket "? | **The same kind** | Someone types these. Case and outside spaces are ignored |
+| K | Does quantity matter to the percentage? | **No**, but every item of the line gets it | "5% off those items" |
+| L | Does one kind get anything? | **No** | The owner starts at two |
+| M | A customer paying in another currency? | **R2 500 is converted** | With Shopify's rate for that checkout. Otherwise free shipping would start at $2 500 |
+| N | A line that isn't a product? | **Not a kind, no weight** | It has neither. Its price counts (E) |
+
+### 4. The test carts
+
+Written as tests in [extensions/kit-deal/tests](extensions/kit-deal/tests). The numbers are the owner's.
+
+**Kit discount**
+
+| # | Cart | Returns |
+| --- | --- | --- |
+| 1 | Empty | Nothing |
+| 2 | 1 jacket | Nothing (L) |
+| 3 | 3 of the same jacket | Nothing: one kind |
+| 4 | 2 different jackets, two lines | Nothing: one kind |
+| 5 | 4 accessories | Nothing |
+| 6 | 1 jacket, 1 accessory | Nothing: accessories don't count |
+| 7 | 1 jacket, 1 tent | 5% off both |
+| 8 | 2 jackets, 5 tents | 5% off both lines (K) |
+| 9 | Jacket, tent, boots | 10% off all three |
+| 10 | Jacket, tent, boots, pack | 10% off all four |
+| 11 | Jacket, tent, boots, accessory | 10% off three; the accessory at full price |
+| 12 | "jacket ", "TENT" | 5% off both (J) |
+| 13 | Jacket, a line that isn't a product, a product with no type | Nothing (N) |
+| 14 | Jacket and tent, in a discount without the product class | Nothing |
+
+**Free shipping**
+
+| # | Cart | Returns |
+| --- | --- | --- |
+| 15 | Empty | Nothing |
+| 16 | R2 499.99, 1 kg | Nothing |
+| 17 | R2 500, 1 kg | Free (B) |
+| 18 | R300, 1 kg | Nothing. As text, "300" beats "2500" |
+| 19 | R10 000, 1 kg | Free. As text, "10000" loses to "2500" |
+| 20 | R2 500 after adding two lines | Free |
+| 21 | R2 600 of jacket and tent, R2 470 after the kit discount | Free (A) |
+| 22 | R7 000, exactly 10 kg | Free (C) |
+| 23 | R7 000, 10.001 kg | Nothing |
+| 24 | R9 298, Family Cabin Tent 9.5 kg and boots 1.3 kg | Nothing |
+| 25 | 11 items of 1 kg on one line | Nothing: quantity counts |
+| 26 | 10.8 kg: 9 500 g, 1.3 kg | Nothing: mixed units |
+| 27 | 23 lb; 360 oz | Nothing: 10.4 kg and 10.2 kg |
+| 28 | 11 g | Free: grams aren't kilograms |
+| 29 | R3 000 and a 50 kg gift card that isn't sent | Free (D) |
+| 30 | R3 000 gift card | Free (E), though with nothing to ship there's no option to make free |
+| 31 | R3 000, no weight | Free (F) |
+| 32 | R3 000, weight in stones | Nothing (G) |
+| 33 | Two parcels, 6 kg each | Nothing (H) |
+| 34 | Two parcels, 4 kg each | Both free (H) |
+| 35 | Pick-up only | Nothing (I) |
+| 36 | Shipping and pick-up | Shipping free, pick-up left alone (I) |
+| 37 | $140 at a rate of 0.055 | Free: R2 545 (M) |
+| 38 | $130 at a rate of 0.055 | Nothing: R2 364 (M) |
+| 39 | A discount without the shipping class | Nothing |
+
+Every one of these is also run with a bad configuration, and must return nothing.
+
+### 5. Where the numbers live
+
+In one **JSON metafield on the discount itself**: namespace `$app`, key `kit_deal`.
+
+```json
+{
+  "mainGearTypes": ["Jacket", "Tent", "Boots", "Pack"],
+  "kitTiers": [
+    { "kinds": 2, "percentage": 5 },
+    { "kinds": 3, "percentage": 10 }
+  ],
+  "freeShipping": { "minimumSubtotal": 2500, "maximumWeightKg": 10 }
+}
+```
+
+- **On the discount**, so the numbers live and die with the deal, and a second deal could have its own.
+- **`$app`** is the app's reserved namespace: no other app can write it. These numbers decide what customers pay.
+- **The tiers are a list**, so even "two kinds" and "three kinds" are settings, and a fourth tier needs no deploy.
+- **Who can change it:** whoever can use this app's Admin API access, with
+  [one mutation](graphql/kit-deal-change.graphql). The next checkout follows it.
+
+### 6. A bad configuration
+
+**If anything in it is wrong, the whole deal is off: no kit discount and no free shipping**, until it's fixed. The
+function returns an empty list, which is a successful run. It never throws, and never falls back on numbers in the code.
+
+- **Off is the safe side.** Customers pay the prices on the tags. A guess could give away gear, and an order can't be
+  charged again later.
+- **All of it, not the good half.** If the percentage is 150, the rest was probably typed in the same hurry.
+- **No defaults.** A default is a second copy of the numbers. The shop would be running a deal that nobody can see.
+- **Why not throw?** The customer would see much the same, but every checkout would be logged as a failed run, and the
+  one that matters would be lost among them.
+
+| Wrong | |
+| --- | --- |
+| Missing, not JSON, not an object | Off |
+| A percentage that isn't a number above 0 and at most 50 | Off. 50 is the code's own ceiling, not one of the owner's numbers: past half price it's more likely a slip |
+| `kinds` that isn't a whole number from 2 up, or is listed twice | Off |
+| More kinds for a smaller percentage | Off |
+| A minimum of 0 or less | Off: that's free shipping on everything |
+| A weight limit of 0 or less, or above 100 kg | Off: 10 000 is someone thinking in grams, and no limit at all |
+| A number typed as text ("ten", or "10") | Off |
+| No types, or a blank one | Off |
+| A field the function doesn't know | **Ignored**, if the rest is right. Nothing is optional, so a misspelt field is also a missing one |
+
+The log says which it was, with the configuration it read.
+
+### 7. Next to other discounts
+
+`combinesWith`: **nothing** (`orderDiscounts`, `productDiscounts` and `shippingDiscounts` all false). The owner asked
+for a deal, not for a deal on top of a sale. Turning it on later is one field. Turning it off after customers have
+found it is harder.
+
+The kit discount and the free shipping still work together, because they're one discount.
+
+When another discount can't combine, the customer gets whichever is worth more to them. A code that loses is refused
+with Shopify's message that it can't be used with the discount already there.
