@@ -1,0 +1,108 @@
+$ npm test
+
+ RUN  v3.2.7 C:/Users/gwiny/trailhead-spec-manager/extensions/kit-deal
+
+ ❯ tests/kit-discount.test.js (54 tests | 3 failed) 109ms
+   × the kit discount > 3. 3 of the same jacket 27ms
+     → expected { operations: [ { …(1) } ] } to deeply equal { operations: [] }
+   × the kit discount > 4. 2 different jackets 4ms
+     → expected { operations: [ { …(1) } ] } to deeply equal { operations: [] }
+   × the kit discount > 8. 2 jackets, 5 tents (K) 3ms
+     → expected { operations: [ { …(1) } ] } to deeply equal { operations: [ { …(1) } ] }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/kit-discount.test.js > the kit discount > 3. 3 of the same jacket
+ FAIL  tests/kit-discount.test.js > the kit discount > 4. 2 different jackets
+AssertionError: expected { operations: [ { …(1) } ] } to deeply equal { operations: [] }
+
+- Expected
++ Received
+
+  {
+-   "operations": [],
++   "operations": [
++     {
++       "productDiscountsAdd": {
++         "candidates": [
++           {
++             "message": "Kit deal: 3 kinds of gear, 10% off",
++             "targets": [
++               {
++                 "cartLine": {
++                   "id": "gid://shopify/CartLine/0",
++                 },
++               },
++             ],
++             "value": {
++               "percentage": {
++                 "value": 10,
++               },
++             },
++           },
++         ],
++         "selectionStrategy": "FIRST",
++       },
++     },
++   ],
+  }
+
+ ❯ tests/kit-discount.test.js:59:24
+     57| describe("the kit discount", () => {
+     58|   test.each(CARTS)("%s", (_, lines, expected) => {
+     59|     expect(run(lines)).toEqual(expected);
+       |                        ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/kit-discount.test.js > the kit discount > 8. 2 jackets, 5 tents (K)
+AssertionError: expected { operations: [ { …(1) } ] } to deeply equal { operations: [ { …(1) } ] }
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    "operations": [
+      {
+        "productDiscountsAdd": {
+          "candidates": [
+            {
+-             "message": "Kit deal: 2 kinds of gear, 5% off",
++             "message": "Kit deal: 7 kinds of gear, 10% off",
+              "targets": [
+                {
+                  "cartLine": {
+                    "id": "gid://shopify/CartLine/0",
+                  },
+@@ -17,11 +17,11 @@
+                  },
+                },
+              ],
+              "value": {
+                "percentage": {
+-                 "value": 5,
++                 "value": 10,
+                },
+              },
+            },
+          ],
+          "selectionStrategy": "FIRST",
+
+ ❯ tests/kit-discount.test.js:59:24
+     57| describe("the kit discount", () => {
+     58|   test.each(CARTS)("%s", (_, lines, expected) => {
+     59|     expect(run(lines)).toEqual(expected);
+       |                        ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  3 failed | 165 passed (168)
+   Start at  00:36:32
+   Duration  1.25s (transform 248ms, setup 0ms, collect 516ms, tests 259ms, environment 2ms, prepare 1.50s)
+

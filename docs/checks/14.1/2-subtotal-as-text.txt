@@ -1,0 +1,106 @@
+$ npm test
+
+ RUN  v3.2.7 C:/Users/gwiny/trailhead-spec-manager/extensions/kit-deal
+
+ ❯ tests/free-shipping.test.js (71 tests | 2 failed) 152ms
+   × free shipping > 18. R300 24ms
+     → expected { operations: [ { …(1) } ] } to deeply equal { operations: [] }
+   × free shipping > 19. R10 000 5ms
+     → expected { operations: [] } to deeply equal { operations: [ { …(1) } ] }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/free-shipping.test.js > free shipping > 18. R300
+AssertionError: expected { operations: [ { …(1) } ] } to deeply equal { operations: [] }
+
+- Expected
++ Received
+
+  {
+-   "operations": [],
++   "operations": [
++     {
++       "deliveryDiscountsAdd": {
++         "candidates": [
++           {
++             "message": "Free shipping",
++             "targets": [
++               {
++                 "deliveryOption": {
++                   "handle": "standard",
++                 },
++               },
++             ],
++             "value": {
++               "percentage": {
++                 "value": 100,
++               },
++             },
++           },
++         ],
++         "selectionStrategy": "ALL",
++       },
++     },
++   ],
+  }
+
+ ❯ tests/free-shipping.test.js:82:24
+     80| describe("free shipping", () => {
+     81|   test.each(CARTS)("%s", (_, input, expected) => {
+     82|     expect(run(input)).toEqual(expected);
+       |                        ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/free-shipping.test.js > free shipping > 19. R10 000
+AssertionError: expected { operations: [] } to deeply equal { operations: [ { …(1) } ] }
+
+- Expected
++ Received
+
+  {
+-   "operations": [
+-     {
+-       "deliveryDiscountsAdd": {
+-         "candidates": [
+-           {
+-             "message": "Free shipping",
+-             "targets": [
+-               {
+-                 "deliveryOption": {
+-                   "handle": "standard",
+-                 },
+-               },
+-             ],
+-             "value": {
+-               "percentage": {
+-                 "value": 100,
+-               },
+-             },
+-           },
+-         ],
+-         "selectionStrategy": "ALL",
+-       },
+-     },
+-   ],
++   "operations": [],
+  }
+
+ ❯ tests/free-shipping.test.js:82:24
+     80| describe("free shipping", () => {
+     81|   test.each(CARTS)("%s", (_, input, expected) => {
+     82|     expect(run(input)).toEqual(expected);
+       |                        ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 166 passed (168)
+   Start at  00:36:38
+   Duration  1.42s (transform 248ms, setup 0ms, collect 534ms, tests 247ms, environment 2ms, prepare 1.35s)
+

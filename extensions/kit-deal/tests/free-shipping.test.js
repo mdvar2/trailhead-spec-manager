@@ -16,6 +16,7 @@ const notAProduct = { ...line("3000.0"), merchandise: {} };
 
 const SHIP = [{ handle: "standard", deliveryMethodType: "SHIPPING" }];
 const SHIP_2 = [{ handle: "second-parcel", deliveryMethodType: "SHIPPING" }];
+const EXPRESS = [{ handle: "express", deliveryMethodType: "SHIPPING" }];
 const PICK_UP = [{ handle: "shop", deliveryMethodType: "PICK_UP" }];
 const LOCAL = [{ handle: "van", deliveryMethodType: "LOCAL" }];
 
@@ -72,6 +73,7 @@ const CARTS = [
   ["34. two parcels, 4 kg each (H)", cart([line("3000.0", 4), line("3000.0", 4)], [SHIP, SHIP_2]), free("standard", "second-parcel")],
   ["35. pick-up and local delivery only (I)", cart([line("3000.0", 1)], [[...PICK_UP, ...LOCAL]]), NOTHING],
   ["36. shipping beside pick-up (I)", cart([line("3000.0", 1)], [[...PICK_UP, ...SHIP], LOCAL]), FREE],
+  ["40. standard and express (O)", cart([line("3000.0", 1)], [[...SHIP, ...EXPRESS]]), free("standard", "express")],
   ["a line that isn't a product (N)", cart([notAProduct]), FREE],
 ];
 

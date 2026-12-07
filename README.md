@@ -216,6 +216,7 @@ Each has a test with the same letter.
 | L | Does one kind get anything? | **No** | The owner starts at two |
 | M | A customer paying in another currency? | **R2 500 is converted** | With Shopify's rate for that checkout. Otherwise free shipping would start at $2 500 |
 | N | A line that isn't a product? | **Not a kind, no weight** | It has neither. Its price counts (E) |
+| O | Is express shipping free too? | **Yes, every shipping option** | The owner said free shipping, with no exceptions. It's the most this deal can cost the shop, so it's the first thing to ask them about |
 
 ### 4. The test carts
 
@@ -269,6 +270,7 @@ Written as tests in [extensions/kit-deal/tests](extensions/kit-deal/tests). The 
 | 37 | $140 at a rate of 0.055 | Free: R2 545 (M) |
 | 38 | $130 at a rate of 0.055 | Nothing: R2 364 (M) |
 | 39 | A discount without the shipping class | Nothing |
+| 40 | Standard and express | Both free (O) |
 
 Every one of these is also run with a bad configuration, and must return nothing.
 
