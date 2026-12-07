@@ -9,7 +9,7 @@ materials, and a discount, the Kit Deal. It writes the same `custom` metafields 
 You need:
 
 - Node 22.20 or newer in the 22 line, or 24.5 or newer (the template's `engines`)
-- Shopify CLI 5.0.1: `npm install -g @shopify/cli@5.0.1`
+- Shopify CLI 5.0.1: `npm install -g @shopify/cli@5.0.1`, then `shopify config autoupgrade off`
 - A dev store with the Trailhead Gear products: in its admin, **Products > Import**, and choose the Trailhead Gear
   CSV. The app reads products from whichever store it's installed on. It brings none of its own, and you don't need
   to create any metafield definitions.
@@ -364,5 +364,10 @@ found it is harder.
 
 The kit discount and the free shipping still work together, because they're one discount.
 
-When another discount can't combine, the customer gets whichever is worth more to them. A code that loses is refused
-with Shopify's message that it can't be used with the discount already there.
+When another discount can't combine, the customer gets whichever is worth more to them. Tried at checkout with two
+codes, on jacket, tarp, shoes and map at 10%:
+
+| Code | The customer sees | Total |
+| --- | --- | --- |
+| 1% off | "SMALL1 couldn't be used with your existing discounts." The kit deal stays ([screenshot](docs/evidence/14.1/combining-smaller-code-refused.png)) | R4,116.30 |
+| 50% off | The code applies, and the whole kit deal goes, **free shipping too**: one discount, so one out, both out ([screenshot](docs/evidence/14.1/combining-bigger-code-wins.png)) | R2,412.31 |
