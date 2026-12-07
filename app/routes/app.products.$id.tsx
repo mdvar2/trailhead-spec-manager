@@ -178,48 +178,50 @@ function EditProduct() {
       >
         <s-stack gap="base">
           <s-section heading="Specs">
-            <s-grid gridTemplateColumns="2fr 1fr" gap="base">
-              <s-number-field
-                name="weight"
-                label="Weight"
-                details="What the product itself weighs. Leave it empty for none."
-                inputMode="decimal"
-                step={0.01}
-                defaultValue={weight ? String(weight.value) : ""}
-                {...(errors.weight && { error: errors.weight })}
-              />
+            <s-stack gap="base">
+              <s-grid gridTemplateColumns="2fr 1fr" gap="base">
+                <s-number-field
+                  name="weight"
+                  label="Weight"
+                  details="What the product itself weighs. Leave it empty for none."
+                  inputMode="decimal"
+                  step={0.01}
+                  defaultValue={weight ? String(weight.value) : ""}
+                  {...(errors.weight && { error: errors.weight })}
+                />
+                <s-select
+                  name="weightUnit"
+                  label="Unit"
+                  value={weight?.unit ?? "GRAMS"}
+                >
+                  {Object.entries(WEIGHT_UNITS).map(([unit, { label }]) => (
+                    <s-option key={unit} value={unit}>
+                      {label}
+                    </s-option>
+                  ))}
+                </s-select>
+              </s-grid>
+
               <s-select
-                name="weightUnit"
-                label="Unit"
-                value={weight?.unit ?? "GRAMS"}
+                name="rating"
+                label="Waterproof rating"
+                value={rating || NO_RATING}
+                {...(errors.rating && { error: errors.rating })}
               >
-                {Object.entries(WEIGHT_UNITS).map(([unit, { label }]) => (
-                  <s-option key={unit} value={unit}>
-                    {label}
+                <s-option value={NO_RATING}>None</s-option>
+                {ratingChoices.map((choice) => (
+                  <s-option key={choice} value={choice}>
+                    {choice}
                   </s-option>
                 ))}
+                {/* Saved before its choice was changed. It's shown, not dropped in silence, and the server refuses it. */}
+                {rating && !ratingChoices.includes(rating) && (
+                  <s-option value={rating}>
+                    {`${rating} (no longer a choice)`}
+                  </s-option>
+                )}
               </s-select>
-            </s-grid>
-
-            <s-select
-              name="rating"
-              label="Waterproof rating"
-              value={rating}
-              {...(errors.rating && { error: errors.rating })}
-            >
-              <s-option value="">None</s-option>
-              {ratingChoices.map((choice) => (
-                <s-option key={choice} value={choice}>
-                  {choice}
-                </s-option>
-              ))}
-              {/* Saved before its choice was changed. It's shown, not dropped in silence, and the server refuses it. */}
-              {rating && !ratingChoices.includes(rating) && (
-                <s-option value={rating}>
-                  {`${rating} (no longer a choice)`}
-                </s-option>
-              )}
-            </s-select>
+            </s-stack>
           </s-section>
 
           <s-section heading="Materials">
@@ -268,6 +270,9 @@ function EditProduct() {
   );
 }
 
+// Polaris sends an option's label when its value is empty, so "None" has a value, which becomes empty again here.
+const NO_RATING = "__none__";
+
 let lastKey = 0;
 const newRow = (value: string) => ({ key: ++lastKey, value });
 const toRows = (materials: string[]) => materials.map(newRow);
@@ -279,6 +284,7 @@ function readForm(form: HTMLFormElement): FormData {
   for (const name of ["weight", "weightUnit", "rating"]) {
     own.set(name, all.get(name) ?? "");
   }
+  if (own.get("rating") === NO_RATING) own.set("rating", "");
   for (const value of all.getAll("materials")) own.append("materials", value);
   return own;
 }

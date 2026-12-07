@@ -124,8 +124,8 @@ Ten products a page, in title order. Next asks for `first: 10, after: endCursor`
 `last: 10, before: startCursor`. The cursors are in the URL (`/app?after=…`), so reloading and the back button
 work. A cursor Shopify no longer accepts goes back to page one.
 
-A page costs **18** points, measured on the store, of a 20 000 bucket that refills 1 000 a second. It's 18 whether the
-shop has thirty products or three thousand. There is no "page 3 of 5": cursors don't count.
+The ten products cost **18** points and reading the three definitions **15**, both measured on the store. The bucket
+holds 20 000 and refills 1 000 a second. A page costs the same whether the shop has thirty products or three thousand. There is no "page 3 of 5": cursors don't count.
 
 ### 7. Where the data lives
 
@@ -143,7 +143,7 @@ App-owned metafields (`$app`): none. Those are for data only the app understands
 | The check passes, but it can't tell | So |
 | --- | --- |
 | Typecheck: whether a query's fields exist. A query is text | Load the page on the store |
-| Typecheck: whether a Polaris event fires, or React passes a prop to a web component | Use it in the admin: both paging buttons, the select, the save bar |
+| Typecheck: whether a Polaris event fires, or React passes a prop to a web component | Use it in the admin: both paging buttons, the select, the save bar. (That's how the rating's "None" was found to send the word "None", with every check clean) |
 | Lint: whether `authenticate.admin` is there and first | Read each loader and action; send a GET and a POST without a session |
 | Tests: whether Shopify takes what the validation lets through | Save a good value, then one only Shopify refuses (60 kg) |
 | Tests: whether the definition set-up works on an empty store | Install on a new dev store |

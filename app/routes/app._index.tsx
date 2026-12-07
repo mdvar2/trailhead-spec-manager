@@ -56,6 +56,7 @@ export default function Home() {
   const pickProduct = async () => {
     const picked = await shopify.resourcePicker({
       type: "product",
+      action: "select",
       filter: { variants: false },
     });
     if (!picked?.length) return; // cancelled
