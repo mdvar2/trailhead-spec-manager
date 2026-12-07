@@ -92,7 +92,7 @@ rounding.
 
 | Value | Accepted | Refused | The rule is from |
 | --- | --- | --- | --- |
-| `weight` | Empty (removed), or a plain number above 0, such as `1.6` | `-60`, `0`, `abc`, `1e3`, `1,6`, the field sent twice | The app. The 1 g and 50 kg limits are the definition's, so Shopify checks them |
+| `weight` | Empty (removed), or a plain number above 0, such as `1.6` | `-60`, `0`, `abc`, `1e3`, `1,6`, the field sent twice or not at all | The app. The 1 g and 50 kg limits are the definition's, so Shopify checks them |
 | `weightUnit` | `GRAMS`, `KILOGRAMS`, `OUNCES`, `POUNDS` | Any other, when there is a weight | Shopify's weight type |
 | `rating` | Empty (removed), or exactly one of the definition's choices | Anything else | The definition's `choices`, read from Shopify on every load and every save |
 | `materials`, repeated | Trimmed, blanks and repeats dropped (ignoring case), at most 20; none left means removed | A 21st, or an item longer than the definition allows | 20 is the app's. The length is the definition's `max`, read from Shopify |
