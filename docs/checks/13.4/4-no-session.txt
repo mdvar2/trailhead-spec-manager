@@ -1,0 +1,58 @@
+# curl as itself, which the package takes for a bot
+
+$ curl -i http://localhost:3999/app/products/1234567890
+HTTP/1.1 410 Gone
+content-type: text/html; charset=utf-8
+
+<body> <div>Handling response</div>
+All the data in the page: "[{\"_1\":2,\"_3\":-5,\"_4\":5},\"loaderData\",{},\"actionData\",\"errors\",{\"_6\":7},\"routes/app\",[\"ErrorResponse\",8,9,10],\"\",410,\"Gone\"]\n"
+
+$ curl -i -X POST -d weight=-60&weightUnit=GRAMS&rating= http://localhost:3999/app/products/1234567890
+HTTP/1.1 410 Gone
+content-type: text/html; charset=utf-8
+
+<body> <div>Handling response</div>
+All the data in the page: "[{\"_1\":2,\"_3\":-5,\"_4\":5},\"loaderData\",{},\"actionData\",\"errors\",{\"_6\":7},\"routes/app\",[\"ErrorResponse\",8,9,10],\"\",410,\"Gone\"]\n"
+
+# As a browser: CHROME is a Chrome user agent
+
+$ curl -i -A "$CHROME" http://localhost:3999/app/products/1234567890
+HTTP/1.1 200 OK
+content-type: text/html; charset=utf-8
+
+<body> <div>
+      <script data-api-key="made-up-key" src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
+
+    </div>
+All the data in the page: "[{\"_1\":2,\"_3\":-5,\"_4\":5},\"loaderData\",{},\"actionData\",\"errors\",{\"_6\":7},\"routes/app\",[\"ErrorResponse\",8,9,10],\"\\n      \u003cscript data-api-key=\\\"made-up-key\\\" src=\\\"https://cdn.shopify.com/shopifycloud/app-bridge.js\\\"\u003e\u003c/script\u003e\\n      \\n    \",200,\"\"]\n"
+
+$ curl -i -A "$CHROME" -X POST -d weight=-60&weightUnit=GRAMS&rating= http://localhost:3999/app/products/1234567890
+HTTP/1.1 200 OK
+content-type: text/html; charset=utf-8
+
+<body> <div>
+      <script data-api-key="made-up-key" src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
+
+    </div>
+All the data in the page: "[{\"_1\":2,\"_3\":-5,\"_4\":5},\"loaderData\",{},\"actionData\",\"errors\",{\"_6\":7},\"routes/app\",[\"ErrorResponse\",8,9,10],\"\\n      \u003cscript data-api-key=\\\"made-up-key\\\" src=\\\"https://cdn.shopify.com/shopifycloud/app-bridge.js\\\"\u003e\u003c/script\u003e\\n      \\n    \",200,\"\"]\n"
+
+$ curl -i -A "$CHROME" http://localhost:3999/app/products/1234567890?shop=trailhead-example.myshopify.com&embedded=1&host=bWFkZS11cA
+HTTP/1.1 200 OK
+content-security-policy: frame-ancestors https://trailhead-example.myshopify.com https://admin.shopify.com https://*.spin.dev https://admin.myshopify.io https://admin.shop.dev;
+content-type: text/html; charset=utf-8
+link: <https://cdn.shopify.com>; rel="preconnect", <https://cdn.shopify.com/shopifycloud/app-bridge.js>; rel="preload"; as="script", <https://cdn.shopify.com/shopifycloud/polaris-2.js>; rel="preload"; as="script"
+
+<body> <div>
+      <script data-api-key="made-up-key" src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
+
+    </div>
+All the data in the page: "[{\"_1\":2,\"_3\":-5,\"_4\":5},\"loaderData\",{},\"actionData\",\"errors\",{\"_6\":7},\"routes/app\",[\"ErrorResponse\",8,9,10],\"\\n      \u003cscript data-api-key=\\\"made-up-key\\\" src=\\\"https://cdn.shopify.com/shopifycloud/app-bridge.js\\\"\u003e\u003c/script\u003e\\n      \\n    \",200,\"\"]\n"
+
+$ curl -i -A "$CHROME" -H Authorization: Bearer made-up -X POST -d weight=-60&weightUnit=GRAMS&rating= http://localhost:3999/app/products/1234567890.data
+HTTP/1.1 401 Unauthorized
+content-type: text/x-script; charset=utf-8
+x-remix-response: yes
+x-shopify-retry-invalid-session-request: 1
+
+[{"_1":2},"error",["ErrorResponse",3,4,5],"",401,"Unauthorized"]
+
