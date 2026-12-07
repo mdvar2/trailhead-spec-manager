@@ -1,0 +1,109 @@
+{
+  "payload": {
+    "export": "cart-delivery-options-discounts-generate-run",
+    "target": "cart.delivery-options.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "quantity": 1,
+            "cost": {
+              "subtotalAmount": {
+                "amount": "2299.0"
+              }
+            },
+            "merchandise": {
+              "requiresShipping": true,
+              "weight": 1.3,
+              "weightUnit": "KILOGRAMS"
+            }
+          },
+          {
+            "quantity": 1,
+            "cost": {
+              "subtotalAmount": {
+                "amount": "999.0"
+              }
+            },
+            "merchandise": {
+              "requiresShipping": true,
+              "weight": 350,
+              "weightUnit": "GRAMS"
+            }
+          }
+        ],
+        "deliveryGroups": [
+          {
+            "deliveryOptions": [
+              {
+                "handle": "standard",
+                "deliveryMethodType": "SHIPPING"
+              },
+              {
+                "handle": "shop",
+                "deliveryMethodType": "PICK_UP"
+              }
+            ]
+          }
+        ]
+      },
+      "presentmentCurrencyRate": "1.0",
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "metafield": {
+          "jsonValue": {
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "kitTiers": [
+              {
+                "kinds": 2,
+                "percentage": 5
+              },
+              {
+                "kinds": 3,
+                "percentage": 10
+              }
+            ],
+            "freeShipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10
+            }
+          }
+        }
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "deliveryDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "Free shipping",
+                "targets": [
+                  {
+                    "deliveryOption": {
+                      "handle": "standard"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": 100.0
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "ALL"
+          }
+        }
+      ]
+    }
+  }
+}

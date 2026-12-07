@@ -1,42 +1,47 @@
-import {
-  DeliveryDiscountSelectionStrategy,
-  DeliveryMethod,
-  DiscountClass,
-} from "../generated/api";
+import { readConfig } from "./config";
+import { logConfig } from "./log";
 
 /**
-  * @typedef {import("../generated/api").DeliveryInput} RunInput
-  * @typedef {import("../generated/api").CartDeliveryOptionsDiscountsGenerateRunResult} CartDeliveryOptionsDiscountsGenerateRunResult
-  */
+ * @typedef {import("../generated/api").DeliveryInput} RunInput
+ * @typedef {import("../generated/api").CartDeliveryOptionsDiscountsGenerateRunResult} RunResult
+ */
+
+const GRAMS = {
+  GRAMS: 1,
+  KILOGRAMS: 1000,
+  OUNCES: 28.349523125,
+  POUNDS: 453.59237,
+};
 
 /**
-  * @param {RunInput} input
-  * @returns {CartDeliveryOptionsDiscountsGenerateRunResult}
-  */
+ * Free shipping for a big enough order, unless it's too heavy.
+ * @param {RunInput} input
+ * @returns {RunResult}
+ */
+export function cartDeliveryOptionsDiscountsGenerateRun({
+  cart,
+  discount,
+  presentmentCurrencyRate,
+}) {
+  const nothing = { operations: [] };
+  if (!discount.discountClasses.includes("SHIPPING")) return nothing;
 
-export function cartDeliveryOptionsDiscountsGenerateRun(input) {
-  const hasShippingDiscountClass = input.discount.discountClasses.includes(
-    DiscountClass.Shipping,
-  );
+  const config = discount.metafield?.jsonValue;
+  const settings = readConfig(config);
+  logConfig(config, settings);
+  if (!settings) return nothing;
 
-  if (!hasShippingDiscountClass) {
-    return {operations: []};
-  }
+  const { minimumSubtotal, maximumWeightKg } = settings.freeShipping;
+  // Each is "is it enough?", so that a number that can't be read (NaN) is never enough.
+  const minimum = minimumSubtotal * Number(presentmentCurrencyRate);
+  if (!(subtotal(cart.lines) >= cents(minimum))) return nothing;
+  if (!(weightMg(cart.lines) <= maximumWeightKg * 1_000_000)) return nothing;
 
-  // Discount only the groups with shipping options.
-  const targets = input.cart.deliveryGroups
-    // If you also want to apply a discount for other delivery methods (e.g. LOCAL), ensure to account for that here.
-    .filter(({deliveryOptions}) =>
-      deliveryOptions.some(
-        ({deliveryMethodType}) =>
-          deliveryMethodType === DeliveryMethod.Shipping,
-      ),
-    )
-    .map(({id}) => ({deliveryGroup: {id}}));
-
-  if (targets.length === 0) {
-    return {operations: []};
-  }
+  const targets = cart.deliveryGroups
+    .flatMap(({ deliveryOptions }) => deliveryOptions)
+    .filter(({ deliveryMethodType }) => deliveryMethodType === "SHIPPING")
+    .map(({ handle }) => ({ deliveryOption: { handle } }));
+  if (targets.length === 0) return nothing;
 
   return {
     operations: [
@@ -44,18 +49,37 @@ export function cartDeliveryOptionsDiscountsGenerateRun(input) {
         deliveryDiscountsAdd: {
           candidates: [
             {
-              message: "FREE DELIVERY",
+              message: "Free shipping",
               targets,
-              value: {
-                percentage: {
-                  value: 100,
-                },
-              },
+              value: { percentage: { value: 100 } },
             },
           ],
-          selectionStrategy: DeliveryDiscountSelectionStrategy.All,
+          selectionStrategy: "ALL",
         },
       },
     ],
   };
+}
+
+/** The order's value before any discount, in cents. Amounts arrive as text. */
+function subtotal(lines) {
+  return lines.reduce(
+    (total, { cost }) => total + cents(Number(cost.subtotalAmount.amount)),
+    0,
+  );
+}
+
+/** Whole cents, so that sums of them are exact. */
+function cents(amount) {
+  return Math.round(amount * 100);
+}
+
+/** What the order weighs, in whole milligrams. Only what's sent weighs anything. An unknown unit is NaN. */
+function weightMg(lines) {
+  const grams = lines.reduce((total, { quantity, merchandise }) => {
+    if (!merchandise.requiresShipping) return total;
+    const { weight, weightUnit } = merchandise;
+    return total + (weight ?? 0) * quantity * GRAMS[weightUnit];
+  }, 0);
+  return Math.round(grams * 1000);
 }

@@ -2,14 +2,19 @@ query CartInput {
   cart {
     lines {
       id
-      cost {
-        subtotalAmount {
-          amount
+      merchandise {
+        ... on ProductVariant {
+          product {
+            productType
+          }
         }
       }
     }
   }
   discount {
     discountClasses
+    metafield(namespace: "$app", key: "kit_deal") {
+      jsonValue
+    }
   }
 }

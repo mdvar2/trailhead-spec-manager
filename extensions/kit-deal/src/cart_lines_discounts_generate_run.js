@@ -1,96 +1,53 @@
-import {
-  DiscountClass,
-  OrderDiscountSelectionStrategy,
-  ProductDiscountSelectionStrategy,
-} from '../generated/api';
-
+import { kindOf, readConfig } from "./config";
+import { logConfig } from "./log";
 
 /**
-  * @typedef {import("../generated/api").CartInput} RunInput
-  * @typedef {import("../generated/api").CartLinesDiscountsGenerateRunResult} CartLinesDiscountsGenerateRunResult
-  */
+ * @typedef {import("../generated/api").CartInput} RunInput
+ * @typedef {import("../generated/api").CartLinesDiscountsGenerateRunResult} RunResult
+ */
 
 /**
-  * @param {RunInput} input
-  * @returns {CartLinesDiscountsGenerateRunResult}
-  */
+ * The kit discount: the more kinds of main gear in the cart, the more off that gear.
+ * @param {RunInput} input
+ * @returns {RunResult}
+ */
+export function cartLinesDiscountsGenerateRun({ cart, discount }) {
+  const nothing = { operations: [] };
+  if (!discount.discountClasses.includes("PRODUCT")) return nothing;
 
-export function cartLinesDiscountsGenerateRun(input) {
-  if (!input.cart.lines.length) {
-    return {operations: []};
+  const config = discount.metafield?.jsonValue;
+  const settings = readConfig(config);
+  logConfig(config, settings);
+  if (!settings) return nothing;
+
+  const kinds = new Set();
+  const targets = [];
+  for (const { id, merchandise } of cart.lines) {
+    // A line that isn't a product variant has no product.
+    const kind = kindOf(merchandise.product?.productType ?? "");
+    if (!settings.mainGearTypes.has(kind)) continue;
+    kinds.add(kind);
+    targets.push({ cartLine: { id } });
   }
 
-  const hasOrderDiscountClass = input.discount.discountClasses.includes(
-    DiscountClass.Order,
-  );
-  const hasProductDiscountClass = input.discount.discountClasses.includes(
-    DiscountClass.Product,
-  );
-
-  if (!hasOrderDiscountClass && !hasProductDiscountClass) {
-    return {operations: []};
-  }
-
-  const maxCartLine = input.cart.lines.reduce((maxLine, line) => {
-    if (line.cost.subtotalAmount.amount > maxLine.cost.subtotalAmount.amount) {
-      return line;
-    }
-    return maxLine;
-  }, input.cart.lines[0]);
-
-  const operations = [];
-
-  if (hasOrderDiscountClass) {
-    operations.push({
-      orderDiscountsAdd: {
-        candidates: [
-          {
-            message: '10% OFF ORDER',
-            targets: [
-              {
-                orderSubtotal: {
-                  excludedCartLineIds: [],
-                },
-              },
-            ],
-            value: {
-              percentage: {
-                value: 10,
-              },
-            },
-          },
-        ],
-        selectionStrategy: OrderDiscountSelectionStrategy.First,
-      },
-    });
-  }
-
-  if (hasProductDiscountClass) {
-    operations.push({
-      productDiscountsAdd: {
-        candidates: [
-          {
-            message: '20% OFF PRODUCT',
-            targets: [
-              {
-                cartLine: {
-                  id: maxCartLine.id,
-                },
-              },
-            ],
-            value: {
-              percentage: {
-                value: 20,
-              },
-            },
-          },
-        ],
-        selectionStrategy: ProductDiscountSelectionStrategy.First,
-      },
-    });
-  }
+  // The tiers are in order, the most kinds first.
+  const tier = settings.kitTiers.find((each) => kinds.size >= each.kinds);
+  if (!tier) return nothing;
 
   return {
-    operations,
+    operations: [
+      {
+        productDiscountsAdd: {
+          candidates: [
+            {
+              message: `Kit deal: ${kinds.size} kinds of gear, ${tier.percentage}% off`,
+              targets,
+              value: { percentage: { value: tier.percentage } },
+            },
+          ],
+          selectionStrategy: "FIRST",
+        },
+      },
+    ],
   };
 }
