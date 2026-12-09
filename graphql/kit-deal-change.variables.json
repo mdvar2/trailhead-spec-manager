@@ -1,0 +1,11 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/DiscountAutomaticNode/<discount-id>",
+      "namespace": "$app",
+      "key": "kit_deal",
+      "type": "json",
+      "value": "{\"mainGearTypes\": [\"Jacket\", \"Tent\", \"Boots\", \"Pack\"], \"kitTiers\": [{\"kinds\": 2, \"percentage\": 5}, {\"kinds\": 3, \"percentage\": 15}], \"freeShipping\": {\"minimumSubtotal\": 2500, \"maximumWeightKg\": 10}}"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Creates the Kit Deal, with its configuration, in one call. Run it in the GraphiQL that `shopify app dev` opens: an app
+# can only use its own function. Variables: kit-deal-create.variables.json.
+mutation CreateKitDeal($discount: DiscountAutomaticAppInput!) {
+  discountAutomaticAppCreate(automaticAppDiscount: $discount) {
+    automaticAppDiscount {
+      discountId
+      title
+      status
+      discountClasses
+      combinesWith {
+        orderDiscounts
+        productDiscounts
+        shippingDiscounts
+      }
+    }
+    userErrors {
+      field
+      code
+      message
+    }
+  }
+}

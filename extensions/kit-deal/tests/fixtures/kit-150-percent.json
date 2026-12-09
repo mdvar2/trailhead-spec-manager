@@ -1,0 +1,77 @@
+{
+  "payload": {
+    "export": "cart-lines-discounts-generate-run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/0",
+            "merchandise": {
+              "product": {
+                "productType": "Jacket"
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "product": {
+                "productType": "Tent"
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "product": {
+                "productType": "Accessory"
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "product": {
+                "productType": "Boots"
+              }
+            }
+          }
+        ]
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT",
+          "SHIPPING"
+        ],
+        "metafield": {
+          "jsonValue": {
+            "mainGearTypes": [
+              "Jacket",
+              "Tent",
+              "Boots",
+              "Pack"
+            ],
+            "kitTiers": [
+              {
+                "kinds": 2,
+                "percentage": 5
+              },
+              {
+                "kinds": 3,
+                "percentage": 150
+              }
+            ],
+            "freeShipping": {
+              "minimumSubtotal": 2500,
+              "maximumWeightKg": 10
+            }
+          }
+        }
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

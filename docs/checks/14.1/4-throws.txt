@@ -1,0 +1,21 @@
+Both functions changed to throw on a bad configuration, deployed, with the live discount set to 150%. Cart 3, checked out
+and paid.
+
+The customer: full price and paid shipping, R4,685.31. No error; the order went through. Exactly what a run that returns
+nothing gives (4-throws-checkout.png, 4-throws-thanks.png).
+The shop: ten failed runs from one checkout in the Dev Dashboard's logs (4-throws-failed-runs.png). One of them:
+
+Type: Function   Details: kit-deal   Error type: RuntimeError
+Target: cart.delivery-options.discounts.generate.run
+Instruction count: 752,471 / 11,000,000
+
+Logs (STDERR)
+Deal off, bad configuration: {"mainGearTypes":["Jacket","Tent","Boots","Pack"],"kitTiers":[{"kinds":2,"percentage":5},{"kinds":3,"percentage":150}],"freeShipping":{"minimumSubtotal":2500,"maximumWeightKg":10}}
+Error: Bad configuration
+    at cartDeliveryOptionsDiscountsGenerateRun (function.mjs:122:28)
+    at run_default (function.mjs:11:35)
+    at cartDeliveryOptionsDiscountsGenerateRun2 (function.mjs:169:22)
+Error message
+error while executing at wasm backtrace:
+    0: <unknown>!<wasm function 639>
+    1: <unknown>!<wasm function 3> (trap code: Unreachable)

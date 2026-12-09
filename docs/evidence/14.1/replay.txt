@@ -1,0 +1,135 @@
+$ shopify app function replay      (the run in log-twist-1-at-15-percent-lines.json)
+
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+            Input            
+
+{
+  "cart": {
+    "lines": [
+      {
+        "id": "gid://shopify/CartLine/0",
+        "merchandise": {
+          "product": {
+            "productType": "Accessory"
+          }
+        }
+      },
+      {
+        "id": "gid://shopify/CartLine/1",
+        "merchandise": {
+          "product": {
+            "productType": "Boots"
+          }
+        }
+      },
+      {
+        "id": "gid://shopify/CartLine/2",
+        "merchandise": {
+          "product": {
+            "productType": "Tent"
+          }
+        }
+      },
+      {
+        "id": "gid://shopify/CartLine/3",
+        "merchandise": {
+          "product": {
+            "productType": "Jacket"
+          }
+        }
+      }
+    ]
+  },
+  "discount": {
+    "discountClasses": [
+      "PRODUCT",
+      "SHIPPING"
+    ],
+    "metafield": {
+      "jsonValue": {
+        "mainGearTypes": [
+          "Jacket",
+          "Tent",
+          "Boots",
+          "Pack"
+        ],
+        "kitTiers": [
+          {
+            "kinds": 2,
+            "percentage": 5
+          },
+          {
+            "kinds": 3,
+            "percentage": 15
+          }
+        ],
+        "freeShipping": {
+          "minimumSubtotal": 2500,
+          "maximumWeightKg": 10
+        }
+      }
+    }
+  }
+}
+            Logs            
+
+Deal on: {"mainGearTypes":["Jacket","Tent","Boots","Pack"],"kitTiers":[{"kinds":2,"percentage":5},{"kinds":3,"percentage":15}],"freeShipping":{"minimumSubtotal":2500,"maximumWeightKg":10}}
+
+
+           Output           
+
+{
+  "operations": [
+    {
+      "productDiscountsAdd": {
+        "candidates": [
+          {
+            "message": "Kit deal: 3 kinds of gear, 15% off",
+            "targets": [
+              {
+                "cartLine": {
+                  "id": "gid://shopify/CartLine/1"
+                }
+              },
+              {
+                "cartLine": {
+                  "id": "gid://shopify/CartLine/2"
+                }
+              },
+              {
+                "cartLine": {
+                  "id": "gid://shopify/CartLine/3"
+                }
+              }
+            ],
+            "value": {
+              "percentage": {
+                "value": 15
+              }
+            }
+          }
+        ],
+        "selectionStrategy": "FIRST"
+      }
+    }
+  ]
+}
+
+        Resource Limits        
+
+
+Input Size: 125.00KB
+Output Size: 19.53KB
+Instructions: 11M
+
+
+     Benchmark Results      
+
+Name: function.wasm
+Linear Memory Usage: 1280KB
+Instructions: 831.251K
+Input Size: 498B
+Output Size: 268B
+Module Size: 6KB
+
+Next to the log: the input, the output and the log line are the same, and so is the cost (831 251 instructions).

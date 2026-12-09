@@ -1,0 +1,15 @@
+# Changes the Kit Deal's configuration on the live discount. No deploy: the next checkout follows it. Variables:
+# kit-deal-change.variables.json, with the discountId that kit-deal-create.graphql answered.
+mutation ChangeKitDeal($metafields: [MetafieldsSetInput!]!) {
+  metafieldsSet(metafields: $metafields) {
+    metafields {
+      key
+      jsonValue
+    }
+    userErrors {
+      field
+      code
+      message
+    }
+  }
+}
