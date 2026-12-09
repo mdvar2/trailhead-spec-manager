@@ -150,6 +150,14 @@ alone, even if its validations differ: it's the merchant's.
   shows a banner naming the definition and Shopify's reason. Products still load.
 - It creates definitions only, never values. Every product on a new store starts as "Missing specs", truthfully.
 
+Tried on a new, empty development store (`trailhead-spec-manager-review`, Shopify's sample products, none of the
+three definitions). This store is mine, not a reviewer's. Installing with `shopify app dev --store` and opening the app
+created Weight, Waterproof rating and Materials. Every product showed "Missing specs". Opening it again created
+nothing more. Screenshots: [before](docs/evidence/13.4/15-fresh-store-before-install.png),
+[home page](docs/evidence/13.4/16-fresh-store-home-page.png),
+[created](docs/evidence/13.4/17-fresh-store-definitions-created.png),
+[second run](docs/evidence/13.4/18-fresh-store-second-run-no-duplicates.png).
+
 Uninstalling leaves the definitions and the specs: they are the merchant's, and the theme is still showing them.
 
 ### 6. Paging
