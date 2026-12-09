@@ -1,0 +1,30 @@
+$ npm run typecheck
+
+> typecheck
+> react-router typegen && tsc --noEmit
+
+exit 0
+$ npm run lint
+
+> lint
+> eslint --ignore-path .gitignore --cache --cache-location ./node_modules/.cache/eslint .
+
+exit 0
+$ npm test
+
+> test
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/gwiny/trailhead-spec-manager
+
+ ✓ app/lib/specs.test.ts (13 tests) 34ms
+ ✓ app/models/definitions.server.test.ts (8 tests) 20ms
+ ✓ app/lib/spec-form.server.test.ts (38 tests) 50ms
+
+ Test Files  3 passed (3)
+      Tests  59 passed (59)
+   Start at  00:01:30
+   Duration  1.04s (transform 210ms, setup 0ms, collect 388ms, tests 104ms, environment 1ms, prepare 852ms)
+
+exit 0

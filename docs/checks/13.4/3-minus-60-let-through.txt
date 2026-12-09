@@ -1,0 +1,113 @@
+$ npm test
+
+> test
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/gwiny/trailhead-spec-manager
+
+ ✓ app/lib/specs.test.ts (13 tests) 11ms
+ ✓ app/models/definitions.server.test.ts (8 tests) 16ms
+ ❯ app/lib/spec-form.server.test.ts (38 tests | 2 failed) 44ms
+   ✓ good values > are kept 4ms
+   ✓ good values > take a weight in GRAMS 2ms
+   ✓ good values > take a weight in KILOGRAMS 0ms
+   ✓ good values > take a weight in OUNCES 0ms
+   ✓ good values > take a weight in POUNDS 0ms
+   ✓ good values > can all be empty, which removes them 1ms
+   × weight > of -60 g is refused 22ms
+     → expected { ok: true, specs: { …(3) } } to deeply equal { ok: false, …(1) }
+   ✓ weight > of 0 is refused 1ms
+   ✓ weight > of 0.0 is refused 0ms
+   ✓ weight > of -0 is refused 0ms
+   ✓ weight > that isn't a plain number is refused: abc 0ms
+   ✓ weight > that isn't a plain number is refused: 1.6kg 0ms
+   ✓ weight > that isn't a plain number is refused: 1,6 0ms
+   ✓ weight > that isn't a plain number is refused: 1e3 0ms
+   ✓ weight > that isn't a plain number is refused: 0x10 0ms
+   ✓ weight > that isn't a plain number is refused: Infinity 0ms
+   ✓ weight > that isn't a plain number is refused: NaN 0ms
+   ✓ weight > that isn't a plain number is refused: . 0ms
+   ✓ weight > that isn't a plain number is refused: 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 0ms
+   ✓ weight > in an unknown unit is refused:  0ms
+   ✓ weight > in an unknown unit is refused: STONES 0ms
+   ✓ weight > in an unknown unit is refused: grams 0ms
+   ✓ weight > in an unknown unit is refused: toString 0ms
+   ✓ rating > that isn't a choice is refused: Waterproof 30 000 mm 0ms
+   ✓ rating > that isn't a choice is refused: submarine 0ms
+   ✓ rating > that isn't a choice is refused: Submarine, Splashproof 0ms
+   ✓ rating > follows the choices it's given 1ms
+   ✓ rating > is refused when the definition has no choices 0ms
+   ✓ materials > are trimmed, with blanks and repeats dropped 0ms
+   ✓ materials > can be 20, not one more 0ms
+   ✓ materials > are limited to the definition's length, if it has one 0ms
+   ✓ a form that sends what it shouldn't > has its unexpected fields ignored 0ms
+   ✓ a form that sends what it shouldn't > is refused when weight is sent twice 0ms
+   ✓ a form that sends what it shouldn't > is refused when weightUnit is sent twice 0ms
+   ✓ a form that sends what it shouldn't > is refused when rating is sent twice 0ms
+   ✓ a form that sends what it shouldn't > is refused when a field is a file 1ms
+   ✓ a form that sends what it shouldn't > is refused when nothing is sent, rather than removing every spec 0ms
+   × a form that sends what it shouldn't > has every bad field reported at once 2ms
+     → expected [ 'rating', 'materials' ] to deeply equal [ 'weight', 'rating', 'materials' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/lib/spec-form.server.test.ts > weight > of -60 g is refused
+AssertionError: expected { ok: true, specs: { …(3) } } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "errors": {
+-     "weight": "Weight must be more than 0.",
++   "ok": true,
++   "specs": {
++     "materials": [],
++     "rating": "Submarine",
++     "weight": {
++       "unit": "GRAMS",
++       "value": -60,
+      },
+-   "ok": false,
++   },
+  }
+
+ ❯ app/lib/spec-form.server.test.ts:47:59
+     45| describe("weight", () => {
+     46|   it("of -60 g is refused", () => {
+     47|     expect(check({ weight: "-60", weightUnit: "GRAMS" })).toEqual({
+       |                                                           ^
+     48|       ok: false,
+     49|       errors: { weight: "Weight must be more than 0." },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  app/lib/spec-form.server.test.ts > a form that sends what it shouldn't > has every bad field reported at once
+AssertionError: expected [ 'rating', 'materials' ] to deeply equal [ 'weight', 'rating', 'materials' ]
+
+- Expected
++ Received
+
+  [
+-   "weight",
+    "rating",
+    "materials",
+  ]
+
+ ❯ app/lib/spec-form.server.test.ts:149:64
+    147|     const result = check({ weight: "-60", rating: "Nope" }, materials(…
+    148|     expect(result).toMatchObject({ ok: false });
+    149|     expect(Object.keys((result as { errors: object }).errors)).toEqual…
+       |                                                                ^
+    150|   });
+    151| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 57 passed (59)
+   Start at  23:41:27
+   Duration  1.17s (transform 233ms, setup 0ms, collect 365ms, tests 70ms, environment 1ms, prepare 1.00s)
+

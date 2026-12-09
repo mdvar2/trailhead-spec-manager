@@ -1,0 +1,16 @@
+app/models/products.server.ts, the query's "title" changed to "titel".
+
+$ npm run typecheck
+(clean: a query is text to TypeScript)
+
+The shopify app dev terminal, when the home page loaded:
+
+GraphqlQueryError: Field 'titel' doesn't exist on type 'Product'
+    at listProducts (app\models\products.server.ts:95:20)
+    at async Promise.all (index 0)
+    at loader (app\routes\app._index.tsx:25:50)
+  response: Response {
+    status: 200,
+    statusText: 'OK',
+
+In the admin: "Application Error" and the same message in place of the page (2-misspelt-field.png).

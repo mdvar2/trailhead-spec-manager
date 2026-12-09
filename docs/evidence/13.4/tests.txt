@@ -1,0 +1,68 @@
+
+ RUN  v3.2.7 C:/Users/gwiny/trailhead-spec-manager
+
+ ✓ app/lib/specs.test.ts > missingSpecs, the theme's rule for hiding a spec > is nothing when all three are there 4ms
+ ✓ app/lib/specs.test.ts > missingSpecs, the theme's rule for hiding a spec > is all three when there are no metafields 1ms
+ ✓ app/lib/specs.test.ts > missingSpecs, the theme's rule for hiding a spec > is any one that's empty 1ms
+ ✓ app/lib/specs.test.ts > missingSpecs, the theme's rule for hiding a spec > counts blanks as empty, as the theme does 1ms
+ ✓ app/lib/specs.test.ts > missingSpecs, the theme's rule for hiding a spec > counts one real material among blanks as there 0ms
+ ✓ app/lib/specs.test.ts > missingSpecs, the theme's rule for hiding a spec > treats a value it can't read as empty 1ms
+ ✓ app/lib/specs.test.ts > formatWeight, as the theme reads it > 420 GRAMS is 420 g 1ms
+ ✓ app/lib/specs.test.ts > formatWeight, as the theme reads it > 0.42 KILOGRAMS is 420 g 0ms
+ ✓ app/lib/specs.test.ts > formatWeight, as the theme reads it > 1600 GRAMS is 1.6 kg 0ms
+ ✓ app/lib/specs.test.ts > formatWeight, as the theme reads it > 2 KILOGRAMS is 2 kg 1ms
+ ✓ app/lib/specs.test.ts > formatWeight, as the theme reads it > 999.6 GRAMS is 1 kg 0ms
+ ✓ app/lib/specs.test.ts > formatWeight, as the theme reads it > 1 POUNDS is 454 g 0ms
+ ✓ app/lib/specs.test.ts > formatWeight, as the theme reads it > 16 OUNCES is 454 g 0ms
+ ✓ app/lib/spec-form.server.test.ts > good values > are kept 8ms
+ ✓ app/lib/spec-form.server.test.ts > good values > take a weight in GRAMS 2ms
+ ✓ app/lib/spec-form.server.test.ts > good values > take a weight in KILOGRAMS 1ms
+ ✓ app/lib/spec-form.server.test.ts > good values > take a weight in OUNCES 0ms
+ ✓ app/lib/spec-form.server.test.ts > good values > take a weight in POUNDS 0ms
+ ✓ app/lib/spec-form.server.test.ts > good values > can all be empty, which removes them 1ms
+ ✓ app/lib/spec-form.server.test.ts > weight > of -60 g is refused 1ms
+ ✓ app/lib/spec-form.server.test.ts > weight > of 0 is refused 1ms
+ ✓ app/lib/spec-form.server.test.ts > weight > of 0.0 is refused 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > of -0 is refused 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: abc 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: 1.6kg 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: 1,6 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: 1e3 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: 0x10 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: Infinity 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: NaN 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: . 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > that isn't a plain number is refused: 9…9 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > in an unknown unit is refused:  1ms
+ ✓ app/lib/spec-form.server.test.ts > weight > in an unknown unit is refused: STONES 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > in an unknown unit is refused: grams 0ms
+ ✓ app/lib/spec-form.server.test.ts > weight > in an unknown unit is refused: toString 0ms
+ ✓ app/lib/spec-form.server.test.ts > rating > that isn't a choice is refused: Waterproof 30 000 mm 1ms
+ ✓ app/lib/spec-form.server.test.ts > rating > that isn't a choice is refused: submarine 0ms
+ ✓ app/lib/spec-form.server.test.ts > rating > that isn't a choice is refused: Submarine, Splashproof 1ms
+ ✓ app/lib/spec-form.server.test.ts > rating > follows the choices it's given 1ms
+ ✓ app/lib/spec-form.server.test.ts > rating > is refused when the definition has no choices 0ms
+ ✓ app/lib/spec-form.server.test.ts > materials > are trimmed, with blanks and repeats dropped 1ms
+ ✓ app/lib/spec-form.server.test.ts > materials > can be 20, not one more 1ms
+ ✓ app/lib/spec-form.server.test.ts > materials > are limited to the definition's length, if it has one 1ms
+ ✓ app/lib/spec-form.server.test.ts > a form that sends what it shouldn't > has its unexpected fields ignored 0ms
+ ✓ app/lib/spec-form.server.test.ts > a form that sends what it shouldn't > is refused when weight is sent twice 0ms
+ ✓ app/lib/spec-form.server.test.ts > a form that sends what it shouldn't > is refused when weightUnit is sent twice 0ms
+ ✓ app/lib/spec-form.server.test.ts > a form that sends what it shouldn't > is refused when rating is sent twice 0ms
+ ✓ app/lib/spec-form.server.test.ts > a form that sends what it shouldn't > is refused when a field is a file 1ms
+ ✓ app/lib/spec-form.server.test.ts > a form that sends what it shouldn't > is refused when nothing is sent, rather than removing every spec 0ms
+ ✓ app/lib/spec-form.server.test.ts > a form that sends what it shouldn't > has every bad field reported at once 0ms
+ ✓ app/models/definitions.server.test.ts > setUpDefinitions > creates all three on an empty store, and nothing the second time 8ms
+ ✓ app/models/definitions.server.test.ts > setUpDefinitions > leaves existing definitions alone and reads their rules 1ms
+ ✓ app/models/definitions.server.test.ts > setUpDefinitions > is fine when someone else creates one at the same moment, and uses theirs 1ms
+ ✓ app/models/definitions.server.test.ts > setUpDefinitions > says which one was refused and why, and still creates the others 1ms
+ ✓ app/models/definitions.server.test.ts > setUpDefinitions > says so when a scope is missing, which Shopify answers with an error 1ms
+ ✓ app/models/definitions.server.test.ts > setUpDefinitions > lets the package's own sign-in response through 3ms
+ ✓ app/models/definitions.server.test.ts > setUpDefinitions > says so when a definition of another type has the key 1ms
+ ✓ app/models/definitions.server.test.ts > setUpDefinitions > says so when the rating's definition has no choices 0ms
+
+ Test Files  3 passed (3)
+      Tests  59 passed (59)
+   Start at  00:01:35
+   Duration  1.11s (transform 223ms, setup 0ms, collect 379ms, tests 63ms, environment 1ms, prepare 880ms)
+

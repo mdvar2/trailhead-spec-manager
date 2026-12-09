@@ -1,0 +1,7 @@
+$ npm run typecheck
+
+> typecheck
+> react-router typegen && tsc --noEmit
+
+app/routes/app._index.tsx(116,32): error TS2322: Type '{ children: string; tonee: string; }' is not assignable to type 'ReactProps$Y & ReactBaseElementPropsWithChildren<Badge>'.
+  Property 'tonee' does not exist on type 'ReactProps$Y & ReactBaseElementPropsWithChildren<Badge>'. Did you mean 'tone'?
